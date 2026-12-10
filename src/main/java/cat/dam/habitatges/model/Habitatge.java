@@ -9,35 +9,43 @@ anyConstruccio (int): columna any_construccio. Obligatori.
 antiguitat (int): @Transient, no es guarda a la base de dades. Anys des de la construcció.
 certificat (CertificatEnergetic): columna id_certificat. Clau forana única, pot ser null. Relació un a un.
 */
+package cat.dam.habitatges.model;
 
-import java.beans.Transient;
-import jakarta.persistent.Entity;
+import java.time.Year;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 @Entity//entidad persistente
-@Table(name =Habitatge)
+@Table(name ="Habitatge")
 //crea taula a la bbdd q tindra aquests atributs
 public class Habitatge {
 
     @Id//primary key, se genere automaticament
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")//nom columna
-    long id;
+    private Long id;
     @Column(name = "referenciaCadastral")
-    String referenciaCadastral;
+    private String referenciaCadastral;
     @Column(name = "adreca")
-    String adreca;
+    private String adreca;
     @Column(name = "poblacio")
-    String poblacio;
+    private String poblacio;
     @Column(name = "superficie")
-    double superficie;
+    private double superficie;
     @Column(name = "habitacions")
-    int habitacions;
+    private int habitacions;
     @Column(name = "anyConstruccio")
-    int anyConstruccio;
+    private int anyConstruccio;
     @Transient//no se guarde en bbdd
     @Column(name = "antiguitat")
-    int antiguitat;
-    @Column(name = "id_certificat")
-    long id_certificat;
+    private int antiguitat;
+    @Column(name = "idCertificat")
+    private Long idCertificat;
     //@OneToOne//1-1. JC- Clave Foranea unica, no null. 1 vivienda-1 certificat
     //@JoinColumn(name = "id_certificat", unique = true, nullable = true)
     //private CertificatEnergetic id_certificat;
@@ -46,11 +54,10 @@ public class Habitatge {
     public Habitatge(){}
 
     public Habitatge(
-        long id, String referenciaCadastral, String adreca, String poblacio, 
-        double superficie, int habitacions, int anyConstruccio, int antiguitat, 
-        long id_certificat)
+        String referenciaCadastral, String adreca, String poblacio,
+        double superficie, int habitacions, int anyConstruccio, int antiguitat,
+        Long idCertificat)
     {
-        this.id = id;
         this.referenciaCadastral = referenciaCadastral;
         this.adreca = adreca;
         this.poblacio = poblacio;
@@ -58,9 +65,105 @@ public class Habitatge {
         this.habitacions = habitacions;
         this.anyConstruccio = anyConstruccio;
         this.antiguitat= antiguitat;
-        this.id_certificat = id_certificat;
+        this.idCertificat = idCertificat;
 
     }
 
 
+    public Long getId() {
+        return id;
+    }
+
+
+    public String getReferenciaCadastral() {
+        return referenciaCadastral;
+    }
+
+
+    public void setReferenciaCadastral(String referenciaCadastral) {
+        this.referenciaCadastral = referenciaCadastral;
+    }
+
+
+    public String getAdreca() {
+        return adreca;
+    }
+
+
+    public void setAdreca(String adreca) {
+        this.adreca = adreca;
+    }
+
+
+    public String getPoblacio() {
+        return poblacio;
+    }
+
+
+    public void setPoblacio(String poblacio) {
+        this.poblacio = poblacio;
+    }
+
+
+    public double getSuperficie() {
+        return superficie;
+    }
+
+
+    public void setSuperficie(double superficie) {
+        this.superficie = superficie;
+    }
+
+
+    public int getHabitacions() {
+        return habitacions;
+    }
+
+
+    public void setHabitacions(int habitacions) {
+        this.habitacions = habitacions;
+    }
+
+
+    public int getAnyConstruccio() {
+        return anyConstruccio;
+    }
+
+
+    public void setAnyConstruccio(int anyConstruccio) {
+        this.anyConstruccio = anyConstruccio;
+    }
+
+
+    // Es calcula cada vegada a partir de l'any de construcció; no es guarda a la BD
+    public int getAntiguitat() {
+        antiguitat = Year.now().getValue() - anyConstruccio;
+        return antiguitat;
+    }
+
+
+    public Long getIdCertificat() {
+        return idCertificat;
+    }
+
+
+    public void setIdCertificat(Long idCertificat) {
+        this.idCertificat = idCertificat;
+    }
+
+
+    @Override
+    public String toString() {
+        return "Habitatge{" +
+                "id=" + id +
+                ", referenciaCadastral='" + referenciaCadastral + '\'' +
+                ", adreca='" + adreca + '\'' +
+                ", poblacio='" + poblacio + '\'' +
+                ", superficie=" + superficie +
+                ", habitacions=" + habitacions +
+                ", anyConstruccio=" + anyConstruccio +
+                ", antiguitat=" + getAntiguitat() +
+                ", idCertificat=" + idCertificat +
+                '}';
+    }
 }
