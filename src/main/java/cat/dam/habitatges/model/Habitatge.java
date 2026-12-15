@@ -17,6 +17,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
 
@@ -45,10 +47,13 @@ public class Habitatge {
     @Column(name = "antiguitat")
     private int antiguitat;
     @Column(name = "idCertificat")
-    private Long idCertificat;
-    //@OneToOne//1-1. JC- Clave Foranea unica, no null. 1 vivienda-1 certificat
-    //@JoinColumn(name = "id_certificat", unique = true, nullable = true)
-    //private CertificatEnergetic id_certificat;
+    @OneToOne//1-1. JC- Clave Foranea unica, no null. 1 vivienda-1 certificat
+    @JoinColumn(name = "idCertificat", unique = true, nullable = true)
+    private CertificatEnergetic idCertificat;
+    //Join Column solo aparece en 1 de las 2 entidades
+    //en la q es propietaria: habitatge es propietaria de certificat
+    //inyecta certificado, inyectas 1 clase dentro de otra
+    //en la entidad receptora, se pone @OneToOne(mappedBy = "Certificat")
 
 
     public Habitatge(){}
@@ -56,7 +61,7 @@ public class Habitatge {
     public Habitatge(
         String referenciaCadastral, String adreca, String poblacio,
         double superficie, int habitacions, int anyConstruccio, int antiguitat,
-        Long idCertificat)
+        CertificatEnergetic idCertificat)
     {
         this.referenciaCadastral = referenciaCadastral;
         this.adreca = adreca;
@@ -142,12 +147,12 @@ public class Habitatge {
     }
 
 
-    public Long getIdCertificat() {
+    public CertificatEnergetic getIdCertificat() {
         return idCertificat;
     }
 
 
-    public void setIdCertificat(Long idCertificat) {
+    public void setIdCertificat(CertificatEnergetic idCertificat) {
         this.idCertificat = idCertificat;
     }
 
@@ -164,6 +169,8 @@ public class Habitatge {
                 ", anyConstruccio=" + anyConstruccio +
                 ", antiguitat=" + getAntiguitat() +
                 ", idCertificat=" + idCertificat +
-                '}';
+                "}";
     }
 }
+
+//
