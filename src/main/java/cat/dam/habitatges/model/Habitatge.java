@@ -12,8 +12,11 @@ certificat (CertificatEnergetic): columna id_certificat. Clau forana única, pot
 package cat.dam.habitatges.model;
 
 import java.time.Year;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -46,14 +49,21 @@ public class Habitatge {
     @Transient//no se guarde en bbdd
     @Column(name = "antiguitat")
     private int antiguitat;
-    @Column(name = "idCertificat")
-    @OneToOne//1-1. JC- Clave Foranea unica, no null. 1 vivienda-1 certificat
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    //1-1. JC- Clave Foranea unica, no null. 1 vivienda-1 certificat
+    //FetchType.LAZY: no carrega el certificat fins que no es crida explícitament
+    //Eager: carrega el certificat juntament amb l'habitatge, encara que no es faci servir
+    //CascadeType.ALL: si s'elimina l'habitatge, s'elimina el certificat associat
+    //les restriccions de clau forana las gestiona el cascade 
+    //orphanRemoval = true es quan
+    // s'elimina l'entitat filla (certificat) quan s'elimina l'entitat pare (habitatge)
     @JoinColumn(name = "idCertificat", unique = true, nullable = true)
     private CertificatEnergetic idCertificat;
     //Join Column solo aparece en 1 de las 2 entidades
     //en la q es propietaria: habitatge es propietaria de certificat
     //inyecta certificado, inyectas 1 clase dentro de otra
     //en la entidad receptora, se pone @OneToOne(mappedBy = "Certificat")
+    //No hace falta columnname ya que seria duplicado, ya que el nombre de la columna es el mismo que el nombre del atributo de la clase
 
 
     public Habitatge(){}
@@ -73,6 +83,7 @@ public class Habitatge {
         this.idCertificat = idCertificat;
 
     }
+    //Pojo- plain old java objects- atributs, constructors, getters, i setters, sense metodes d'accio
 
 
     public Long getId() {

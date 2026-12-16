@@ -17,6 +17,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Transient;
 
 @Entity
@@ -27,21 +28,22 @@ public class CertificatEnergetic {
     @GeneratedValue(strategy = GenerationType.IDENTITY)//PK
     @Column(name = "idC")
     private Long idC;
-    @Column(name = "numeroRegistre")
+    @Column(name = "numeroRegistre", unique= true, nullable= false)
     private String numeroRegistre;
-    @Column(name = "qualificacio")
+    @Column(name = "qualificacio", nullable = false)
     private String qualificacio;
     @Column(name = "consum")
     private double consum;
     @Column(name="emissions")
     private double emissions;
-    @Column(name="dataEmissio")
+    @Column(name="dataEmissio", nullable = false)
     private LocalDate dataEmissio;
-    @Column(name= "dataCaducitat")
+    @Column(name= "dataCaducitat", nullable = false)
     private LocalDate dataCaducitat;
-    @OneToOne(mappedBy= "idCertificat")
+    @OneToOne(mappedBy= "idCertificat", fetch = FetchType.LAZY)
     private Habitatge habitatge;
     //mappedBy lleva el nombre exacto del atributo de la entidad propietaria que contiene la clave foránea
+    //no lleva cascade, ni orphanRemoval, ni JoinColumn, porque no es la entidad propietaria de la relación
 
     public CertificatEnergetic(){}
 
