@@ -72,8 +72,9 @@ public class Habitatge {
 
     public Habitatge(
         String referenciaCadastral, String adreca, String poblacio,
-        double superficie, int habitacions, int anyConstruccio, int antiguitat,
-        CertificatEnergetic idCertificat)
+        double superficie, int habitacions, int anyConstruccio) 
+        // int antiguitat- no porque es transient, no se guarda en la bbdd
+        // CertificatEnergetic idCertificat, no porque es una FK, no va en el constructor, se asigna con el setter)
     {
         this.referenciaCadastral = referenciaCadastral;
         this.adreca = adreca;
@@ -81,8 +82,8 @@ public class Habitatge {
         this.superficie = superficie;
         this.habitacions = habitacions;
         this.anyConstruccio = anyConstruccio;
-        this.antiguitat= antiguitat;
-        this.idCertificat = idCertificat;
+        // this.antiguitat= antiguitat;
+        // this.idCertificat = idCertificat;
 
     }
     //Pojo- plain old java objects- atributs, constructors, getters, i setters, sense metodes d'accio
