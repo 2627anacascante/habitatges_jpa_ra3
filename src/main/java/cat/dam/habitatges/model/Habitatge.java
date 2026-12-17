@@ -46,18 +46,20 @@ public class Habitatge {
     private int habitacions;
     @Column(name = "anyConstruccio")
     private int anyConstruccio;
+
     @Transient//no se guarde en bbdd
     @Column(name = "antiguitat")
     private int antiguitat;
+
     @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     //1-1. JC- Clave Foranea unica, no null. 1 vivienda-1 certificat
-    //FetchType.LAZY: no carrega el certificat fins que no es crida explícitament
+    //FetchType.LAZY: no carrega el certificat fins que no es crida explícitament, 
+    // solo se carga cuando se necesite, para optimizar el rendimiento y reducir la carga de datos innecesarios
     //Eager: carrega el certificat juntament amb l'habitatge, encara que no es faci servir
     //CascadeType.ALL: si s'elimina l'habitatge, s'elimina el certificat associat
     //les restriccions de clau forana las gestiona el cascade 
-    //orphanRemoval = true es quan
-    // s'elimina l'entitat filla (certificat) quan s'elimina l'entitat pare (habitatge)
-    @JoinColumn(name = "idCertificat", unique = true, nullable = true)
+    //orphanRemoval = true es quan s'elimina l'entitat filla (certificat) quan s'elimina l'entitat pare (habitatge)
+    @JoinColumn(name = "idCertificat", unique = true)
     private CertificatEnergetic idCertificat;
     //Join Column solo aparece en 1 de las 2 entidades
     //en la q es propietaria: habitatge es propietaria de certificat

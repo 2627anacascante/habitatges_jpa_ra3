@@ -1,6 +1,7 @@
 package cat.dam.habitatges;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 import cat.dam.habitatges.dao.HabitatgeDAO;
 import cat.dam.habitatges.model.CertificatEnergetic;
@@ -13,15 +14,19 @@ import jakarta.persistence.EntityManagerFactory;
 //ORM -- Mapping Object Relacionals
 //Entity Manager-> permite hacer metodos de getTransaction, persist-> persistencia de datos, repositorios
 import jakarta.persistence.Persistence;
-import jakarta.persistence.PersistenceException;
 
 
 public class Main {
     public static void main(String[] args) {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("habitatgesPU");
              EntityManager em = emf.createEntityManager()) {
+                //el entity manager es el que gestiona la persistencia de datos, es el que hace las transacciones
+                //crear una transacción para poder hacer operaciones de persistencia
+                 HabitatgeDAO hdao = new HabitatgeDAO(em);
+//habitatgeDao va fuera del try porque no es necesario cerrarlo, ya que no tiene recursos que liberar, solo necesita el entity manager para hacer las operaciones de persistencia
+                 Long id = null;
   try {
-            HabitatgeDAO hdao = new HabitatgeDAO(em);
+           
             //creem l'objecte
             Habitatge h = new Habitatge("9872023VH5797S0001WX","Carrer de Mallorca, 245, 3r 2a",
                         "Barcelona", 85.5,3,1978,0,null);
@@ -36,13 +41,31 @@ public class Main {
             );
             //obrim el contexte de persistència
                 h.setIdCertificat(certificat);
+                //el setIdCertificat hace que el id viaje a la tabla de certificado energetico, y se guarde en la tabla de habitatge
+                //porque sino, el id del certificado no se guardaría en la tabla de habitatge, y no habría relación entre las dos tablas
                 hdao.inserir(h);
+
+                //em.getTransaction().commit();
+                //el metodo inserir ya hace el commit, no hace falta hacerlo aquí
+                
+                id = h.getId();//guardem l'id per poder fer la cerca després
                 //guardar la habitacion en local
             } catch (RuntimeException rex) {
                 //preguntem si la transacció està activa per fer el rollback
                 em.getTransaction().rollback();
             }
+            //CERQUEM PER ID
+            Optional<Habitatge> optH = hdao.cercarPerId(id);
+            
+            if (optH.isPresent()) {// si el optional no es null, es decir, si existeix l'habitatge amb aquest id
+                Habitatge h = optH.get();// obtenim l'habitatge de l'optional
+                System.out.println("Referencia cadastral: " + h.getReferenciaCadastral());
+            } else {
+                System.out.println("No existeix");
+            }
+
 
         }
     }
 }
+//JPQL busquedas + amplias

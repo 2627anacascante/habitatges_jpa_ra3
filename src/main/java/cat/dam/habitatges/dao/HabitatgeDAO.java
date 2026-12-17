@@ -31,8 +31,14 @@ public class HabitatgeDAO {
         return Optional.ofNullable(em.find(Habitatge.class, id));
     }//select por id- optional , que pugui ser null, si no troba res, retorna un optional buit
 
-    public void eliminar(Habitatge h){
+    public boolean esborrar(Long id){
+        Habitatge h = em.find(Habitatge.class,id);
+        
+        if(h == null){
+            return false;
+        }
         em.remove(h);
+        return true;
     }
 
     public void actualitzar(Habitatge h){
