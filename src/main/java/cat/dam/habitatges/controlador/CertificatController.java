@@ -1,4 +1,4 @@
-package cat.dam.habitatges.controller;
+package cat.dam.habitatges.controlador;
 
 public class CertificatController {
     

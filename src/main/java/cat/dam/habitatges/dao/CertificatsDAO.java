@@ -5,11 +5,11 @@ import jakarta.persistence.PersistenceException;
 import cat.dam.habitatges.model.CertificatEnergetic;
 import java.util.Optional;
 
-public class CertificatEnergeticDAO {
+public class CertificatsDAO {
 
     private final EntityManager em;
 
-    public CertificatEnergeticDAO(EntityManager em) {
+    public CertificatsDAO(EntityManager em) {
         this.em = em;
     }
 

@@ -3,7 +3,7 @@ package cat.dam.habitatges;
 import java.time.LocalDate;
 import java.util.Optional;
 
-import cat.dam.habitatges.dao.HabitatgeDAO;
+import cat.dam.habitatges.dao.HabitatgesDAO;
 import cat.dam.habitatges.model.CertificatEnergetic;
 import cat.dam.habitatges.model.Habitatge;
 import jakarta.persistence.EntityManager;
@@ -22,7 +22,7 @@ public class MainB {
              EntityManager em = emf.createEntityManager()) {
                 //el entity manager es el que gestiona la persistencia de datos, es el que hace las transacciones
                 //crear una transacción para poder hacer operaciones de persistencia
-                 HabitatgeDAO hdao = new HabitatgeDAO(em);
+                 HabitatgesDAO hdao = new HabitatgesDAO(em);
 //habitatgeDao va fuera del try porque no es necesario cerrarlo, ya que no tiene recursos que liberar, solo necesita el entity manager para hacer las operaciones de persistencia
                  Long id = null;
   try {

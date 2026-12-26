@@ -5,12 +5,12 @@ import cat.dam.habitatges.model.*;
 import jakarta.persistence.PersistenceException;
 import java.util.Optional;
 
-public class HabitatgeDAO {
+public class HabitatgesDAO {
 
     private final EntityManager em;
     //Entity manager sera 1 parametro que se inyectara en la clase y permitira hacer el persist, el find, y los metodos q actuan sobre la entidad
 
-    public HabitatgeDAO(EntityManager em) {
+    public HabitatgesDAO(EntityManager em) {
         this.em = em;
     }
 
