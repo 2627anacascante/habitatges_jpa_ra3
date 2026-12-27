@@ -1,42 +1,49 @@
 package cat.dam.habitatges.controlador;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
+import cat.dam.habitatges.model.Habitatge;
+import cat.dam.habitatges.model.CertificatEnergetic;
+import cat.dam.habitatges.dao.CertificatsDAO;
 import cat.dam.habitatges.dao.HabitatgesDAO;
+import cat.dam.habitatges.view.CertificatView;
 import cat.dam.habitatges.view.HabitatgeView;
 
 public class HabitatgeController {
-    
-    public void controladorHabitatge(int opcio) {
-        // Aquí puedes implementar la lógica del controlador para manejar las operaciones relacionadas con Habitatge
-        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("habitatgesPU");
-        EntityManager em = emf.createEntityManager()){
-        HabitatgesDAO hdao = new HabitatgesDAO(em);
-        HabitatgeView hView = new HabitatgeView();
-        switch (opcio){
-//El controlador recibe el objeto DAO y la VISTA
-            case 1:
-                // Lógica para insertar un nuevo Habitatge
-                System.out.println("afegir");
 
-                break;
-            case 2:
-                // Lógica para buscar un Habitatge por ID
-                System.out.println("consultar");
-                break;
-            case 3:
-                // Lógica para actualizar un Habitatge existente
-                System.out.println("modificar");
+    private HabitatgeView hView = new HabitatgeView();
+    private HabitatgesDAO hdao = new HabitatgesDAO(null);
+    private Long idHabitatge = hView.demanarId();
+    private CertificatsDAO cdao = new CertificatsDAO(null);
 
-                break;
-            case 4:
-                // Lógica para eliminar un Habitatge por ID
-                System.out.println("esborrar");
-                break;
-            default:
-                System.out.println("Opció no vàlida");
-        }
+    public HabitatgeController(HabitatgeView hView, HabitatgesDAO hdao) {
+        this.hView = hView;
+        this.hdao = hdao;
+    }
+
+    public CertificatEnergetic conseguirIDC(){
+        CertificatEnergetic idCertificat = hdao.consultar(idHabitatge)
+        .map(Habitatge::getIdCertificat)
+        .orElse(null);
+        return idCertificat;
+    }
+    public void afegir() {
+        System.out.println("afegir");
+        hdao.afegir(hView.demanarReferenciaCadastral(), hView.demanarAdreca(), hView.demanarPoblacio(), 
+        hView.demanarSuperficie(), hView.demanarHabitacions(), hView.demanarAnyConstruccio() );
+        hdao.afegirIdCertificat(idHabitatge, this.conseguirIDC());
+    }
+
+    public void consultar() {
+        System.out.println("consultar");
+        hdao.consultar(idHabitatge);
+    }
+
+    public void modificar() {
+        System.out.println("modificar");
+        hdao.modificar(idHabitatge, hView.demanarHabitacions(), hView.demanarSuperficie());
+    }
+    public void esborrar() {
+        System.out.println("esborrar");
+        hdao.esborrar(idHabitatge);
     }
 }
-}
+

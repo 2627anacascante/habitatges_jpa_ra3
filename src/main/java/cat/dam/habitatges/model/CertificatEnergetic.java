@@ -111,6 +111,8 @@ public class CertificatEnergetic {
         this.dataCaducitat= dataCaducitat;
     }
 
+
+
     @Override
     public String toString(){
         return "CertificatEnergetic{ " +

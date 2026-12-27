@@ -55,7 +55,7 @@ public class MainB {
                 em.getTransaction().rollback();
             }
             //CERQUEM PER ID
-            Optional<Habitatge> optH = hdao.cercarPerId(id);
+            Optional<Habitatge> optH = hdao.consultar(id);
             
             if (optH.isPresent()) {// si el optional no es null, es decir, si existeix l'habitatge amb aquest id
                 Habitatge h = optH.get();// obtenim l'habitatge de l'optional
