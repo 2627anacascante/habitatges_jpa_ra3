@@ -12,7 +12,6 @@ public class HabitatgeController {
     private HabitatgeView hView = new HabitatgeView();
     private HabitatgesDAO hdao = new HabitatgesDAO(null);
     private Long idHabitatge = hView.demanarId();
-    private CertificatsDAO cdao = new CertificatsDAO(null);
 
     public HabitatgeController(HabitatgeView hView, HabitatgesDAO hdao) {
         this.hView = hView;
