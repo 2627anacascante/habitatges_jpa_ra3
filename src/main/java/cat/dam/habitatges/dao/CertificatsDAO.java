@@ -5,6 +5,7 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceException;
 import cat.dam.habitatges.model.CertificatEnergetic;
+import cat.dam.habitatges.model.Habitatge;
 
 import java.time.LocalDate;
 import java.util.Optional;
@@ -14,8 +15,8 @@ public class CertificatsDAO {
     private EntityManagerFactory emf = Persistence.createEntityManagerFactory("habitatgesPU");
     private EntityManager em = emf.createEntityManager();
 
-    public CertificatsDAO(EntityManager em) {
-        this.em = em;
+    public CertificatsDAO(EntityManagerFactory emf) {
+        this.emf = emf;
     }
 
     public void inserir(CertificatEnergetic c){
@@ -31,18 +32,23 @@ public class CertificatsDAO {
 }
 
 
+
  public boolean registrar(Long idHabitatge, String numeroRegistre, String qualificacio, 
     double consum, double emissions, LocalDate dataEmissio, LocalDate dataCaducitat){
 
-        CertificatEnergetic c = em.find(CertificatEnergetic.class, idHabitatge);
-        if(c ==null){
+        Habitatge habitatge = em.find(Habitatge.class, idHabitatge);
+
+        if(habitatge == null || habitatge.getIdCertificat() != null){
             return false;
         }
-        c =new CertificatEnergetic(numeroRegistre,
+
+        
+        CertificatEnergetic c =new CertificatEnergetic(numeroRegistre,
                 qualificacio, consum, emissions, dataEmissio, dataCaducitat); 
             try{
             em.getTransaction().begin();
             em.persist(c);
+            habitatge.setIdCertificat(c);
             em.getTransaction().commit();
             }
             catch(PersistenceException pe){
@@ -50,14 +56,18 @@ public class CertificatsDAO {
                     em.getTransaction().rollback();
                 }
             }
-        return true;
+            return true;
     }
+        
 
+//ya unes las tablas con el id habitatge
 
 
 public Optional<CertificatEnergetic> consultar(Long id){
     return Optional.ofNullable(em.find(CertificatEnergetic.class, id));
 }
+
+
 
 public boolean modificarQualificacio(Long idHabitatge, String qualificacio){
     CertificatEnergetic c = em.find(CertificatEnergetic.class, idHabitatge);

@@ -15,6 +15,7 @@ public class CertificatController {
     private CertificatsDAO cDao = new CertificatsDAO(null);
     private HabitatgesDAO hdao = new HabitatgesDAO(null);
 
+
     public Long conseguirID() {
         Long idCertificat = -1L;
         Long idHabitatge = cView.demanarIdHabitatge();
@@ -31,6 +32,8 @@ public class CertificatController {
         return idCertificat;
     }
 
+
+
     //final es inmutable y no se puede inyectar como parametro
     public CertificatController(CertificatView cView, CertificatsDAO cDao){
         this.cView = cView;
@@ -45,7 +48,9 @@ public class CertificatController {
 
     public void consultar() {
         System.out.println("consultar");
-        cDao.consultar(this.conseguirID());
+        cDao.consultar(this.conseguirID()).ifPresent(certificat ->
+            System.out.println(certificat.toString())
+        );
     }
 
     public void modificarQualificacio() {

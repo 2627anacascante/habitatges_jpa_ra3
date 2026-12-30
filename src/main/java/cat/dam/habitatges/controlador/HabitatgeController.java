@@ -11,38 +11,35 @@ public class HabitatgeController {
 
     private HabitatgeView hView = new HabitatgeView();
     private HabitatgesDAO hdao = new HabitatgesDAO(null);
-    private Long idHabitatge = hView.demanarId();
+    //private Long idHabitatge = hView.demanarId();
 
     public HabitatgeController(HabitatgeView hView, HabitatgesDAO hdao) {
         this.hView = hView;
         this.hdao = hdao;
     }
 
-    public CertificatEnergetic conseguirIDC(){
-        CertificatEnergetic idCertificat = hdao.consultar(idHabitatge)
-        .map(Habitatge::getIdCertificat)
-        .orElse(null);
-        return idCertificat;
-    }
+
     public void afegir() {
         System.out.println("afegir");
         hdao.afegir(hView.demanarReferenciaCadastral(), hView.demanarAdreca(), hView.demanarPoblacio(), 
         hView.demanarSuperficie(), hView.demanarHabitacions(), hView.demanarAnyConstruccio() );
-        hdao.afegirIdCertificat(idHabitatge, this.conseguirIDC());
     }
 
     public void consultar() {
         System.out.println("consultar");
-        hdao.consultar(idHabitatge);
+        hdao.consultar(hView.demanarId()).ifPresent(habitatge -> 
+            System.out.println(habitatge.toString())
+        );
+
     }
 
     public void modificar() {
         System.out.println("modificar");
-        hdao.modificar(idHabitatge, hView.demanarHabitacions(), hView.demanarSuperficie());
+        hdao.modificar(hView.demanarId(), hView.demanarHabitacions(), hView.demanarSuperficie());
     }
     public void esborrar() {
         System.out.println("esborrar");
-        hdao.esborrar(idHabitatge);
+        hdao.esborrar(hView.demanarId());
     }
 }
 

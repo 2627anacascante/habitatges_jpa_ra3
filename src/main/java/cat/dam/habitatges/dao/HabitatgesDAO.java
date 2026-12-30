@@ -54,15 +54,12 @@ public class HabitatgesDAO {
         }
     }
     //metodo no modificable, añadir id a parte
-    public void afegirIdCertificat(Long idHabitatge, CertificatEnergetic certificatEnergetic){
-        Habitatge h = em.find(Habitatge.class,idHabitatge);
-        h.setIdCertificat(certificatEnergetic);
-    }
-//a x casa le asignas z certificado
+
 
     public Optional<Habitatge> consultar(Long id){
         return Optional.ofNullable(em.find(Habitatge.class, id));
     }//select por id- optional , que pugui ser null, si no troba res, retorna un optional buit
+
 
     public boolean esborrar(Long id){
         Habitatge h = em.find(Habitatge.class,id);

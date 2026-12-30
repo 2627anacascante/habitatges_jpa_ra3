@@ -174,15 +174,15 @@ public class Habitatge {
     @Override
     public String toString() {
         return "Habitatge{" +
-                "id=" + id +
-                ", referenciaCadastral='" + referenciaCadastral + '\'' +
-                ", adreca='" + adreca + '\'' +
-                ", poblacio='" + poblacio + '\'' +
-                ", superficie=" + superficie +
-                ", habitacions=" + habitacions +
-                ", anyConstruccio=" + anyConstruccio +
-                ", antiguitat=" + getAntiguitat() +
-                ", idCertificat=" + idCertificat +
+                "id= " + id +
+                ", referenciaCadastral= '" + referenciaCadastral + '\'' +
+                ", adreca= '" + adreca + '\'' +
+                ", poblacio= '" + poblacio + '\'' +
+                ", superficie= " + superficie +
+                ", habitacions= " + habitacions +
+                ", anyConstruccio= " + anyConstruccio +
+                ", antiguitat= " + getAntiguitat() +
+                ", idCertificat= " + idCertificat +
                 "}";
     }
 }

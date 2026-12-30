@@ -113,6 +113,7 @@ public class CertificatEnergetic {
 
 
 
+
     @Override
     public String toString(){
         return "CertificatEnergetic{ " +
