@@ -71,7 +71,6 @@ public class HabitatgesDAO {
             em.getTransaction().begin();
             em.remove(h);
             em.getTransaction().commit();
-        em.remove(h);
         }catch(PersistenceException pe){
             if(em.getTransaction().isActive()){
                 em.getTransaction().rollback();

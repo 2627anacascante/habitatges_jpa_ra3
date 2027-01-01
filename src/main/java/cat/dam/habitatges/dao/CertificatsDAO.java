@@ -70,20 +70,23 @@ public Optional<CertificatEnergetic> consultar(Long id){
 
 
 public boolean modificarQualificacio(Long idHabitatge, String qualificacio){
-    CertificatEnergetic c = em.find(CertificatEnergetic.class, idHabitatge);
-        if(c ==null){
-            return false;
-        }
-        try{
-            em.getTransaction().begin();
-            c.setQualificacio(qualificacio);
-            em.getTransaction().commit();
-        }catch(PersistenceException pe){
-                if(em.getTransaction().isActive()){
-                    em.getTransaction().rollback();
-                }
-            }
+    Habitatge habitatge = em.find(Habitatge.class, idHabitatge);
+    if (habitatge == null || habitatge.getIdCertificat() == null) {
+        return false;
+    }
+
+    CertificatEnergetic c = habitatge.getIdCertificat();//obtienes el certificado de la casa
+    try {
+        em.getTransaction().begin();
+        c.setQualificacio(qualificacio);
+        em.getTransaction().commit();
         return true;
+    } catch (PersistenceException pe) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        return false;
+    }
 }
 
 public boolean esborrar(Long id){
@@ -95,7 +98,7 @@ public boolean esborrar(Long id){
     }
     try{
     em.getTransaction().begin();
-    habitatge.setIdCertificat(null);
+    habitatge.setIdCertificat(null);//desvinculas el certificado de la casa
     em.remove(c);
     em.getTransaction().commit();
     }catch(PersistenceException pe){
