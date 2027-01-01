@@ -47,8 +47,8 @@ public class CertificatsDAO {
                 qualificacio, consum, emissions, dataEmissio, dataCaducitat); 
             try{
             em.getTransaction().begin();
-            em.persist(c);
-            habitatge.setIdCertificat(c);
+            em.persist(c);//grabas objeto
+            habitatge.setIdCertificat(c);//le añades al id casa, el id certificado
             em.getTransaction().commit();
             }
             catch(PersistenceException pe){
@@ -87,11 +87,22 @@ public boolean modificarQualificacio(Long idHabitatge, String qualificacio){
 }
 
 public boolean esborrar(Long id){
+    Habitatge habitatge = em.find(Habitatge.class, id);
+
     CertificatEnergetic c= em.find(CertificatEnergetic.class,id);
-    if(c== null){
+    if(habitatge == null || c== null){
         return false;
     }
+    try{
+    em.getTransaction().begin();
+    habitatge.setIdCertificat(null);
     em.remove(c);
+    em.getTransaction().commit();
+    }catch(PersistenceException pe){
+        if(em.getTransaction().isActive()){
+            em.getTransaction().rollback();
+        }
+    }
     return true;
 }
 public void actualitzar(CertificatEnergetic c){

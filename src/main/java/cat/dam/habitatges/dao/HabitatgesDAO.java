@@ -67,7 +67,16 @@ public class HabitatgesDAO {
         if(h == null){
             return false;
         }
+        try{
+            em.getTransaction().begin();
+            em.remove(h);
+            em.getTransaction().commit();
         em.remove(h);
+        }catch(PersistenceException pe){
+            if(em.getTransaction().isActive()){
+                em.getTransaction().rollback();
+            }
+        }
         return true;
     }
 
